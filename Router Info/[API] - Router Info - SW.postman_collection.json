@@ -1,0 +1,62 @@
+{
+  "info": {
+    "_postman_id": "72de7807-115f-48a6-9908-e546ec3d0381",
+    "name": "[API] - Router Info - SW",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38249012"
+  },
+  "item": [
+    {
+      "name": "2xx",
+      "item": [
+        {
+          "name": "200 - Sucess",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/router-info/v2/users/::uuid/::identifier_type/::identifier_id/info",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "router-info",
+                "v2",
+                "users",
+                "::uuid",
+                "::identifier_type",
+                "::identifier_id",
+                "info"
+              ],
+              "variable": [
+                {
+                  "key": ":uuid",
+                  "value": "2c3b8dba-b1a8-4a53-90e3-7699ca77228e"
+                },
+                {
+                  "key": ":identifier_type",
+                  "value": "uids"
+                },
+                {
+                  "key": ":identifier_id",
+                  "value": "NVG-V0001NQ1ID-013"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
