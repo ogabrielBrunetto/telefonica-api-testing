@@ -1,0 +1,1086 @@
+{
+  "info": {
+    "_postman_id": "21ca817d-dcb1-4f12-a09e-68d62fa74097",
+    "name": "[API] - Home Devices Management v2.5",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38249012"
+  },
+  "item": [
+    {
+      "name": "HGU",
+      "item": [
+        {
+          "name": "Get all HGUs of a user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('CT007 - Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/hgus",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "hgus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get HGU current info",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('CT003 - Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get HGU's current status of the HaaC agent",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('CT003 - Status 200 (filter status=connected)', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/agent/status",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "agent",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restart the HGU",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/restart",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "restart"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Devices",
+      "item": [
+        {
+          "name": "Blocks devices in a HGU owned by a user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"devices\": [\r\n    \"{{device}}\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/block",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "block"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all registered devices ever connected to an HGU owned by a user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unblocks devices in a HGU owned by a user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"devices\": [\r\n    \"{{device}}\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{dentifier_type}}/{{identifier_id}}/hgu/devices/unblock",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{dentifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "unblock"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Gets the real time value of RSSI for all devices connected via WiFi",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/rssi",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "rssi"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Changes the nick-name, nick-category and nick_location of a device",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nick_name\": \"{{nick_name}}\",\r\n  \"nick_category\": \"{{nick_category}}\",\r\n  \"nick_location\": \"{{nick_location}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/{{device_id}}/nick",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "{{device_id}}",
+                "nick"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unpauses devices in a HGU owned by a user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"devices\": [\r\n    \"{{device}}\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/unpause",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "unpause"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pauses devices in a HGU owned by a user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"devices\": [\r\n    \"{{device}}\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/pause",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "pause"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set the desired DSCP prioritization status of a device in the home network",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"dscp\": \"{{dscp}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/{{device_id}}/prioritization",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "{{device_id}}",
+                "prioritization"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Marks a device as viewed",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/{{device_id}}/viewed",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "{{device_id}}",
+                "viewed"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Gets information of a registered device by its device_id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/{{device_id}}",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "{{device_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgets a disconnected device in the HGU",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/{{device_id}}",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "{{device_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Wifi",
+      "item": [
+        {
+          "name": "Updates HGU's WiFi interface settings",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"enabled\",\r\n  \"ssid\": \"{{ssid}}\",\r\n  \"password\": \"{{password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/wifi-interfaces/{{wifi_interface_name}}/wifi-settings",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "wifi-interfaces",
+                "{{wifi_interface_name}}",
+                "wifi-settings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Updates HGU's 2.4GHz physical WiFi channel settings",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"channel_mode\": \"{{channel_mode}}\",\r\n  \"channel\": 11\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/wifi/channel-settings",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "wifi",
+                "channel-settings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "(Try to) Optimize the 2.4GHz WiFi",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/wifi/optimize",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "wifi",
+                "optimize"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Port Forwarding",
+      "item": [
+        {
+          "name": "Removes an active virtual server rule",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/port-forwards/{{rule_id}}",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "port-forwards",
+                "{{rule_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Creates a new virtual server rule",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"description\": \"CameraSeguranca_01\",\r\n  \"external_port_start\": 8080,\r\n  \"external_port_end\": 8085,\r\n  \"internal_ip_address\": \"192.168.1.5\",\r\n  \"internal_port_start\": 80,\r\n  \"protocol\": \"tcp\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/port-forwards",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "port-forwards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List all virtual server rules defined for the local network",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/port-forwards",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "port-forwards"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Presence By Connectivity",
+      "item": [
+        {
+          "name": "Unsets a device as a Presence Device for the Presence By Connectivity feature",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/{{device_id}}/unset-presence-device",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "{{device_id}}",
+                "unset-presence-device"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sets a device as a Presence Device for the Presence By Connectivity feature",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/hgu/devices/{{device_id}}/set-presence-device",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "hgu",
+                "devices",
+                "{{device_id}}",
+                "set-presence-device"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Base-Port",
+      "item": [
+        {
+          "name": "Restart the base-port",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/base-ports/{{base_port_id}}/restart",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "base-ports",
+                "{{base_port_id}}",
+                "restart"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all base-ports registered in the user's home.",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}/home-devices-management/v2/users/{{user_id}}/{{identifier_type}}/{{identifier_id}}/base-ports",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "home-devices-management",
+                "v2",
+                "users",
+                "{{user_id}}",
+                "{{identifier_type}}",
+                "{{identifier_id}}",
+                "base-ports"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
