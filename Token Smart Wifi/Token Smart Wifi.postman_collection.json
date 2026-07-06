@@ -1,0 +1,165 @@
+{
+  "info": {
+    "_postman_id": "7b42f541-dfd6-47d3-81e0-b005755a3908",
+    "name": "Token Smart Wifi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38249012"
+  },
+  "item": [
+    {
+      "name": "Token Smart Wifi",
+      "item": [
+        {
+          "name": "URL For Request",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Client_ID",
+                "value": "6517a3f9c2e84b0d7f1c9e4a6b8d2f"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic NjUxN2EzZjljMmU4NGIwZDdmMWM5ZTRhNmI4ZDJmOlRlcDQ3czl2UTM5MGRlcEdleA=="
+              },
+              {
+                "key": "x-cache-bypass-auth",
+                "value": "52E3080C-4B42-47C8-9C53-36927AB77EF8",
+                "type": "text"
+              },
+              {
+                "key": "Cache-Control",
+                "value": "false",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://authhml.vivo.com.br/vivo-openid/rest/authorize?domain=VivoCustomerDomain&response_type=code&client_id=6517a3f9c2e84b0d7f1c9e4a6b8d2f&scope=openid%20Customer.Profile&consumer_id=smart-wifi&redirect_uri=https%3A%2F%2Flocalhost%3A1234&nonce=k9m4x7zq218a5r6w0c3tnej&state=7a2m4k6q9x0z5r8w1jc3etn&device_id=0q6xw2t5k7a4m9z8rc1jne3&sync_id=x5r7k0qz6m8a9w4t3l2cjne&prompt=login&external_idp_version=dhc",
+              "protocol": "https",
+              "host": [
+                "authhml",
+                "vivo",
+                "com",
+                "br"
+              ],
+              "path": [
+                "vivo-openid",
+                "rest",
+                "authorize"
+              ],
+              "query": [
+                {
+                  "key": "domain",
+                  "value": "VivoCustomerDomain"
+                },
+                {
+                  "key": "response_type",
+                  "value": "code"
+                },
+                {
+                  "key": "client_id",
+                  "value": "6517a3f9c2e84b0d7f1c9e4a6b8d2f"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid%20Customer.Profile"
+                },
+                {
+                  "key": "consumer_id",
+                  "value": "smart-wifi"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "https%3A%2F%2Flocalhost%3A1234"
+                },
+                {
+                  "key": "nonce",
+                  "value": "k9m4x7zq218a5r6w0c3tnej"
+                },
+                {
+                  "key": "state",
+                  "value": "7a2m4k6q9x0z5r8w1jc3etn"
+                },
+                {
+                  "key": "device_id",
+                  "value": "0q6xw2t5k7a4m9z8rc1jne3"
+                },
+                {
+                  "key": "sync_id",
+                  "value": "x5r7k0qz6m8a9w4t3l2cjne"
+                },
+                {
+                  "key": "prompt",
+                  "value": "login"
+                },
+                {
+                  "key": "external_idp_version",
+                  "value": "dhc"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -L -X GET 'https://authhml.vivo.com.br/vivo-openid/rest/authorize?domain=VivoCustomerDomain&response_type=code&client_id=6517a3f9c2e84b0d7f1c9e4a6b8d2f&scope=openid%20Customer.Profile&consumer_id=smart-wifi&redirect_uri=https%3A%2F%2Flocalhost%3A1234&nonce=k9m4x7zq218a5r6w0c3tnej&state=7a2m4k6q9x0z5r8w1jc3etn&device_id=0q6xw2t5k7a4m9z8rc1jne3&sync_id=x5r7k0qz6m8a9w4t3l2cjne&prompt=login&external_idp_version=dhc' \\\r\n-H 'Client_ID: 6517a3f9c2e84b0d7f1c9e4a6b8d2f' \\\r\n-H 'Authorization: Basic NjUxN2EzZjljMmU4NGIwZDdmMWM5ZTRhNmI4ZDJmOlRlcDQ3czl2UTM5MGRlcEdleA=='"
+          },
+          "response": []
+        },
+        {
+          "name": "Token Generator",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-oauth-identity-domain-name",
+                "value": "VivoCustomerDomain"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic NjUxN2EzZjljMmU4NGIwZDdmMWM5ZTRhNmI4ZDJmOlRlcDQ3czl2UTM5MGRlcEdleA=="
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "grant_type",
+                  "value": "authorization_code"
+                },
+                {
+                  "type": "text",
+                  "key": "redirect_uri",
+                  "value": "https://localhost:1234"
+                },
+                {
+                  "type": "text",
+                  "key": "code",
+                  "value": "NkJGN2dvVkZFajIxMCtBQ1U2UG1JQT09fmY4aDZFVEJpbHUwR1hKK0R6TnhtTHZwaGFncTM2SGs2bXJQZVRKVmlpQm0vWUxlaktVQzA5UnRJbFVZVHBFUXA2em42YjRUKzdWbFdMc2pjOEtZTXF2ano5MDBDUnNYOHluUXAwVlB1WVFzVUcwbWlHbkxrbDBkWENHTTlPUm00aUVUZTBmSFFleE8yZ3A4ZmlzSzZ4RWhOb1VQUnBhSUhhNE9YcHNPNEdzeVRnWkRpRDBEMExMVS9HQmhVc1pRNDZJVUhrYlk0NWtBRlBRU1g3TmF5bFNTUnptTDRna3ZnbnBKODQ2YktmdFVDUEJPYUFrbFVPMzdXVE9jbkRvMElqY2hTdzEwdk5yMmNvckhhYTBlVG9HU0JkQUdQbTNVMmdzOE52U1N5WWFQaGs0SlFjMXptYVpJdU52bC92eHgxSlJmVEtJOE4yaFZGYW9rWk15dy8wbE5NZHh3MTdiNXVCaVpJQTFpREpvK01qMTVuKzlFOG1XVkphM3k2N2ZGekllNWNPNkhXS1h3QmtKWTVTOVNVSkoremtiZk9Way9lQW05Um5TOFpGSm1INHJmMDl4MVRWM1dnZ1orblp5a3dzRFprRHJvcWNKc0kxQ2FsUDJKdE9JNlJjSWhhUndDSEZCYU1UelIrRkk0d1YzSDhldUs3T1plbHRTUGFZZkxLV2wzTS90ekVKNjl6ZENJbU4xeUxmbXlFb09IbFlZQmtMWHltVGpleVluVWU1YTd5bm1aMGZyNjgzUStjNytZSVpSUWJLQU4rTEszdlBLRFRGSzdPNnBOc2RjbUNqNnZqeGFFUlJsR0V1TlpEUlB0UG9iZWdBdW5XejZXZEJMdTk1czRaQm0rSmdVeWJvTFUrWTBWc2dRUWEva2dwTFhoVkhzTzAwZWFiekE2N3JoalczcEh5M2JNaHBHTFVza3dLUDBObmZLRkI5enhGMWV2dnNBdUdFc3h6Rk9VUHNUa3EzWEVyRWhkZ1EzRT1-VkU5aFkzQjVVR05XTTFoVlQwZGpOV0pGWVhveVpHVk1lV2hSV21reGR5c3pUV3RXU0RsWE9FdFVRVW80Vm1WUGVIUkxVbEYwVEZBMk0waGpWRTF1Y0NzeFRXRmFjVk5tUVhKMFRXcDBaMDlHWlhJek1rcGhSVVppZFdKcFlsYzRValk1WlVsVFVVRkNMMEZHZG5ZeGMyNVRORnByTkVjMksxWkdkazFTVlhoaU9VcDJOMlJaTm5OeVpIQkVhWEF4V2xock1HeGFiRFJOZGpaVFNGUllTMjgxTHpjd1lTdEtSRzF1UkZsQ2VuaE5UVFJyVUVORmVUTlZOaTlrY1d0Q1dUUnZXbmhVYkhJM2NuWTBkeTloZDFobGNVVXlPVFV6YjFwUlQzWXhOVzh2ZG5SQ2JFeG5VRzB3UzAxelF6bEJSbFEzYVd0dVZFZFROemc0YlVwc2JIZHhTVmxKT0dKWE9GTTBhSEJoTkdocVExWlljRlZrVVRCbWVFUmpVV3hpYjNWMVZGSkdWbTV4WlZONFMxRkhSME5LYkhBMFdYVnFLMlkwTTJsMU1Xb3daa05MTWtkVlF6bDNSRkJ0U21odk1FaERORE51T0VkTVJrUmFUVzE1VVZCS1QyUnhNR04yU0RsRGVFdFJSMGREU214d05GbDFhaXRtTkROcGRURnFPRTFvZUcweE0zTnFibVpoV21KWFpERXhUVk01YkVKTlN6UnhWRGR4ZWtKVVNFTXZTbFk1YVRCS2QySTBTazQwVkRZclVXSmtZVWd2VDB0Uk9HUnZhbkZKZEdSak0zUTJUMEpJTUUxTWVYUTNUR1JrY21jOVBRPT0="
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://authhml.vivo.com.br/vivo-openid/rest/token",
+              "protocol": "https",
+              "host": [
+                "authhml",
+                "vivo",
+                "com",
+                "br"
+              ],
+              "path": [
+                "vivo-openid",
+                "rest",
+                "token"
+              ]
+            },
+            "description": "Generated from cURL: curl -L -X POST 'https://authhml.vivo.com.br/vivo-openid/rest/token' \\\r\n-H 'x-oauth-identity-domain-name: VivoCustomerDomain' \\\r\n-H 'Content-Type: application/x-www-form-urlencoded' \\\r\n-H 'Authorization: Basic NjUxN2EzZjljMmU4NGIwZDdmMWM5ZTRhNmI4ZDJmOlRlcDQ3czl2UTM5MGRlcEdleA==' \\\r\n-d 'grant_type=authorization_code' \\\r\n-d 'redirect_uri=https%3A%2F%2Flocalhost%3A1234' \\\r\n-d 'code=dGtTUWliaXBsYjlwZzFBbXc4TVRUQT09fmJjUjh4bXdJT05VeURWZ2hCbElpbVV6bjQxNDJsWms1NVgvMjdTVG5Pa2llOGdlTXdMKzVhUzgzQ294VTgzTGZRclR2aTdxY01NTC9ONm9oNy9Tck1qU0d4RjM0bitYQWpjWmJsSmdSOXpMbHZ0QVhWOFJPaVNSbnRCVGZCbVdvR251QmlIZjE5U3NGWmxjZ3NEajVRalVSa3R6cXZWb3RoMHlGMHNqV2hYeE9vcGdzejFsZFRRSERwNGNYUGROV2FJcXhvbkZSVmpJWjBnVjU1UWRtamY5VnFGeFJpNmQyL25Qc09MVDlJSzdKY3ZoRVkvOHhUY1RMRGRMSHNSS1lTN3dpSDd5NklxbHlqSEpxeDZVcEp6QnB3Wk5mYXJvazBDUnpnb3FQSUl0dWN6T0d0Sk5SYlhLdDA3eWpLaG5rSndMQlJEWEFrdkdZM2l4dHc1WkdSUFpGbHlMVWlIbUZuSDc5VVdMWTg3Ymh0ODFNSWN6YTVGekhEc0dJY09MS3B0aVJOU3RaNFp3UTAvTml4bjBUUEFpakhLUVI1d3BteTU2WDJwSmlxcXFXUFRINjNkNWNxU2NCMDJNTVp0VjdvTkM1Y2UvRmFFblJkVVVSc3EyWWpkRTB5dFZWNjZxRGg1RHVkdWdKWDB6TXJ4V0d5MnNFVElCanpRUnAzcU5GbmQzY1UvanFQYW40MW9sc2t3SXJHMUJuaDBnenNUWWpGaEdvdit6QWVkSU5sSjBuWFdqVVV2MnZmbTF4bUlWRUFJZXp3TThoWUxvdzI1eC94WElrbi9zakNscy9ndFU1KzYxdkprWlNrVnFEY3BxZVV2NVl2YXFFdG5Fc0tGOVhFQWs4M2M5d2c4UEpIVDdseFFMZXEyWmZ6NFA2NGhIcXhuRE1HSk9RcngydjI5a2tIamNJeDJOZjB2MHhaQkU5WW10NStaYXRCNllJMHNBS1E2R3NiZlRnQkJ3TVFkZnBHeCttZ3pDaHFCRT1-VkU5aFkzQjVVR05XTTFoVlQwZGpOV0pGWVhveVlVWkNWM0o0Ykd4SEsyNDRVM0prWmtKVE1sQkRXVEJ3YTFZd1kxRktUMDVWY0ZGQllrNU5PSE5yUVNzeFRXRmFjVk5tUVhKMFRXcDBaMDlHWlhJek1rNHlaRXRLWVdoSllWcGhWSGRwUldsWU9HdHVXaTg0VjFOVGFGVlRNRUpFTVc0dlMwUlZPRXhMZUdoaU9VcDJOMlJaTm5OeVpIQkVhWEF4V2xock1HeGFiRFJOZGpaVFNGUllTMjgxTHpjd1lTdEtSRzF1UkZsQ2VuaE5UVFJyVUVORmVUTlZOaTlrY1d0Q1dUUnZXbmhVYkhJM2NuWTBkeTloZDFobGNVVXlPVFV6YjFwUlQzWXhOVzh2ZG5SQ2JFeG5VRzB3UzAxelF6bEJSbFEzYVd0dVZFZFROemc0YlVwc2JIZHhTVmxKT0dKWE9GTTBhSEJoTkdocVExWlljRlZrVVRCbWVFUmpVV3hpYjNWMVZGSkdWbTV4WlZONFMxRkhSME5LYkhBMFdYVnFLMlkwTTJsMU1XcDZkR28xTmtWb2FESllSRUZ4TURseWRIcHZPVTlYUVRSRFNqVm9TVGxSZFVKa1ZrRkRaVzlCVWt4WGVFdFJSMGREU214d05GbDFhaXRtTkROcGRURnFPRTFvZUcweE0zTnFibVpoV21KWFpERXhUVk01YkVKTlN6UnhWRGR4ZWtKVVNFTXZTbFk1YVRCS2QySTBTazQwVkRZclVXSmtZVWd2VDB0Uk9HUnZhbkZKZEdSak0zUTJUMEpJTUUxTWVYUTNUR1JrY21jOVBRPT0%3D'"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
