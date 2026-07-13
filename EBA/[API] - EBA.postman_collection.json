@@ -1,0 +1,96 @@
+{
+  "info": {
+    "_postman_id": "18d0a3f9-18ed-4f95-8da3-1e40dd7005fa",
+    "name": "[API] - EBA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38249012"
+  },
+  "item": [
+    {
+      "name": "Send OTP to email",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-correlator",
+            "value": "{{$guid}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"gabriel.quadros.ext@telefonica.com\",\r\n  \"message\": \"TXT\",\r\n  \"subject\": \"TXT\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Axway}}/eba/v1/authentication/email/send-code",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "eba",
+            "v1",
+            "authentication",
+            "email",
+            "send-code"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validate OTP",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"authentication_id\": \"ea0840f3-3663-4149-bd10-c7c6b8912105\",\r\n  \"code\": \"XUEL\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Axway}}/eba/v1/authentication/email/validate-code",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "eba",
+            "v1",
+            "authentication",
+            "email",
+            "validate-code"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

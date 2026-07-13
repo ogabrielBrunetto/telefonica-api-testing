@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "efce1c06-50fc-404b-9397-69c090e2c8a7",
+    "name": "Token Aura - Exchange",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38249012"
+  },
+  "item": [
+    {
+      "name": "URL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://authhml.vivo.com.br/vivo-openid/rest/authorize?domain=VivoCustomerDomain&response_type=code&client_id=19426c7400274e2394d95cd00276877b&scope=openid%20Customer.Profile&consumer_id=novum-mytelco&redirect_uri=https://localhost:1234&nonce=k9m4x7zq2l8a5r6w0c3tnej&state=7a2m4k6q9x0z5r8wljc3etn&device_id=0q6xw2t5k7a4m9z8rcljne3&sync_id=x5r7k0qz6m8a9w4t3l2cjne&prompt=login&external_idp_version=dhc",
+          "protocol": "https",
+          "host": [
+            "authhml",
+            "vivo",
+            "com",
+            "br"
+          ],
+          "path": [
+            "vivo-openid",
+            "rest",
+            "authorize"
+          ],
+          "query": [
+            {
+              "key": "domain",
+              "value": "VivoCustomerDomain"
+            },
+            {
+              "key": "response_type",
+              "value": "code"
+            },
+            {
+              "key": "client_id",
+              "value": "19426c7400274e2394d95cd00276877b"
+            },
+            {
+              "key": "scope",
+              "value": "openid%20Customer.Profile"
+            },
+            {
+              "key": "consumer_id",
+              "value": "novum-mytelco"
+            },
+            {
+              "key": "redirect_uri",
+              "value": "https://localhost:1234"
+            },
+            {
+              "key": "nonce",
+              "value": "k9m4x7zq2l8a5r6w0c3tnej"
+            },
+            {
+              "key": "state",
+              "value": "7a2m4k6q9x0z5r8wljc3etn"
+            },
+            {
+              "key": "device_id",
+              "value": "0q6xw2t5k7a4m9z8rcljne3"
+            },
+            {
+              "key": "sync_id",
+              "value": "x5r7k0qz6m8a9w4t3l2cjne"
+            },
+            {
+              "key": "prompt",
+              "value": "login"
+            },
+            {
+              "key": "external_idp_version",
+              "value": "dhc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Passo 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-oauth-identity-domain-name",
+            "value": "VivoCustomerDomain"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic MTk0MjZjNzQwMDI3NGUyMzk0ZDk1Y2QwMDI3Njg3N2I6TmFXa080U1Z3Zm44emo4Ng=="
+          },
+          {
+            "key": "Cookie",
+            "value": "OAMRequestContext_authhml.vivo.com.br_443_714453=qDSEwmdYzB3HfafpuejqHg==; vivo-openid-cookie=eyJjb25zdW1lcl9pZCI6Im5vdnVtLW15dGVsY28iLCJkZXZpY2VfaWQiOiIwcTZ4dzJ0NWs3YTRtOXo4cmNsam5lMyIsImV4dGVybmFsX2lkcF92ZXJzaW9uIjoiZGhjIiwicmVkaXJlY3RfdXJpIjoiaHR0cHM6XC9cL2xvY2FsaG9zdDoxMjM0Iiwic3RhdGUiOiI3YTJtNGs2cTl4MHo1cjh3bGpjM2V0biIsInN5bmNfaWQiOiJ4NXI3azBxejZtOGE5dzR0M2wyY2puZSIsIm5vbmNlIjoiazltNHg3enEybDhhNXI2dzBjM3RuZWoiLCJjbGllbnRfaWQiOiIxOTQyNmM3NDAwMjc0ZTIzOTRkOTVjZDAwMjc2ODc3YiIsImF1dGhvcml6YXRpb25faWQiOiJtYWRkYmpnRFJWMjhnd0F4elYyWTZ0IiwiYXV0aGVudGljYXRpb25faWQiOiJtYWRjWnVsTExhWVAzcWVhMUdQcHNwIn0="
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "type": "text",
+              "key": "grant_type",
+              "value": "authorization_code"
+            },
+            {
+              "type": "text",
+              "key": "redirect_uri",
+              "value": "https://localhost:1234"
+            },
+            {
+              "type": "text",
+              "key": "code",
+              "value": "YmZZZWJiS01ob2owa2hwa2xseEQyZz09fnEwSU42NEFFSUZUMU5xMHhTYjhpczBmOEs5WXFIbGR0ZXQxb3o3QmRRdHdJbTdYSkFmS1lvY2hsQ2NnZ004UTFvcnJuQVFUQWVaTDR4RjhyaVVZUGd5QWdqc1ZVYkllRXJ3dy9mMzlBZVc0N0ZTeWh5bS96TmVxVFBSSG5SUWcxV3NlaEF4YXR6NmpzS1VHeG9hS2FVdWFMYnlIVkkrc3h0dXdVdFRaVksxR09ONXF2QkdjSDc4TGNZOFZHNG11b1JVSEd2Z21NVSs4bWF2QkZIZHRPYzlXaEJadTNiaStWMjYrRlpxSUxIUmVyRk5LTDhNdlduRnBydEptOC9jWG8rK3FDTStTQzdlZWZkeEVkY1RTRmNVUjNKdytFUXl4ckpqdjFvQ1lCc2JuZ0VyN3BCUTc5TGRiMDYzaTJlZzNtL3I3cHN1T01ueFZvbk1zbVhnSEhFa2E3Rm4ybkpLUlFteEVuUWozVEhValRoRjZvU3E2enJIMEpHbVg0QzI1d1BtZUx0dEF3ZEZFWm1hUmpFU0JvSElhbExjeG12cTY0d3ZWVFpwQ2xGUFd1a0JPSzlVOUx5OFdEdi9DYU16ck5uMzZkMnQwNVU5OGRFUDl3WjV0Vm9FVzR2eFQrL0taSjl1aW1ZZVFhdWxPMU1CZFNKY2FrNzVVUnAySWNnWGdiZFhZaXZDKzRZaUh3UXZ5MTRwalhwSm1mMkg0Y3ZHdU1MWUlxTXp2cURrenRKM2JiOUlvcEZDNnRaNHJGTWRIcUo4dU5CUlVsT2lBdXd1L05oTGFEM3dvZWtTT3d2MkczYWQrWHV0MVpQVVJocjliZkdVNXcvNnNIejlvMmg2d3REd1lwcHlYWGN5WEI0bGhaS3p0enRnOHBhbWp6Z3h2UlJUSlVmY2RzU0JUOER1WmQ0UnNFRmV4bHIxdjZVOWhHQU93S2luRk00ckRRcTJLVlFxZWwwODg3anh6UjZBdlc5MmQ3dzhUVUc4ND1-VkU5aFkzQjVVR05XTTFoVlQwZGpOV0pGWVhveVdVZFJSa2xTWmpoSlNGTTJSQ3RUU0ZSeWJrUk5WVGhWV0RSR05qWmFiWE53TlcxRFUybE9lbGxTUkNzeFRXRmFjVk5tUVhKMFRXcDBaMDlHWlhJek1sQkJURTVRUlVOdlJrbDJlRGxpSzFsSWJHcGpUVWRRYWs1UVFVaHVhelV6UjNsbWVXb3paM1JTWm10TmRtd3lWMUF2YjB0V1ltVmFXbmxPUldWdFMzTTFiRFJOZGpaVFNGUllTMjgxTHpjd1lTdEtSRzF1UkZsQ2VuaE5UVFJyVUVORmVUTlZOaTlrY1d0Q2VYcEhiblJLYVcxMlRreEpVR2hET1U4NWFEbEhaRFV6YjFwUlQzWXhOVzh2ZG5SQ2JFeG5VRzB3VEZWWlRrTnhTMlJEYkRaeFdqbHNaWEFyZDJwdk0zRkRhRFJoZVU1cVFsSlFNWGg0YkZOVlFUTlFjRXRNYlhWUFkwSXlaa3REUzA1TlVrMU9XWHBuVmxSRWF6Tk9iWFZoUkRSek1IZFViMHBUSzNsU1NVOUxjRkZPWkhkeFdYVmpNVEV4SzJSbU5VRXpZM0U0YVhGWWEzUlhZMGgzWkRKVk16STJVRVJpV0doRVJHc3pUbTExWVVRMGN6QjNWRzlLVXl0NVVrbFBaeTluY0hGNWFVNDRSVXhoZDIxU1F6WjRXa3h6UkRCSVkwTmhTMWRxV0RkcVNEVlJablF2UXl0dlRISldXWFJ4VDNWU09FVXhNVXRwV2xWM05EWndZMmx6V2tjeWNFVm1VSE5hY1Rsb09HZHJNRmxxWTBFOVBRPT0="
+            },
+            {
+              "type": "text",
+              "key": "",
+              "value": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://authhml.vivo.com.br/vivo-openid/rest/token",
+          "protocol": "https",
+          "host": [
+            "authhml",
+            "vivo",
+            "com",
+            "br"
+          ],
+          "path": [
+            "vivo-openid",
+            "rest",
+            "token"
+          ]
+        },
+        "description": "Generated from cURL: curl -L -X POST 'https://authhml.vivo.com.br/vivo-openid/rest/token' \\\r\n-H 'x-oauth-identity-domain-name: VivoCustomerDomain' \\\r\n-H 'Content-Type: application/x-www-form-urlencoded' \\\r\n-H 'Authorization: Basic MTk0MjZjNzQwMDI3NGUyMzk0ZDk1Y2QwMDI3Njg3N2I6TmFXa080U1Z3Zm44emo4Ng==' \\\r\n-H 'Cookie: OAMRequestContext_authhml.vivo.com.br_443_714453=qDSEwmdYzB3HfafpuejqHg==; vivo-openid-cookie=eyJjb25zdW1lcl9pZCI6Im5vdnVtLW15dGVsY28iLCJkZXZpY2VfaWQiOiIwcTZ4dzJ0NWs3YTRtOXo4cmNsam5lMyIsImV4dGVybmFsX2lkcF92ZXJzaW9uIjoiZGhjIiwicmVkaXJlY3RfdXJpIjoiaHR0cHM6XC9cL2xvY2FsaG9zdDoxMjM0Iiwic3RhdGUiOiI3YTJtNGs2cTl4MHo1cjh3bGpjM2V0biIsInN5bmNfaWQiOiJ4NXI3azBxejZtOGE5dzR0M2wyY2puZSIsIm5vbmNlIjoiazltNHg3enEybDhhNXI2dzBjM3RuZWoiLCJjbGllbnRfaWQiOiIxOTQyNmM3NDAwMjc0ZTIzOTRkOTVjZDAwMjc2ODc3YiIsImF1dGhvcml6YXRpb25faWQiOiJtYWRkYmpnRFJWMjhnd0F4elYyWTZ0IiwiYXV0aGVudGljYXRpb25faWQiOiJtYWRjWnVsTExhWVAzcWVhMUdQcHNwIn0=' \\\r\n-d 'grant_type=authorization_code' \\\r\n-d 'redirect_uri=https%3A%2F%2Flocalhost%3A1234' \\\r\n-d 'code=QnlRak1KcXFsbzNIZlNCMjV0MW1oQT09fmROM2R0dkF4SmRHMUpDYTk2ejNKak5QQmpwV1VpbG5GOTZKb1Z3VGFNc29zK3ZEbmk0NGZhS1hEeHhpOUhTanoxLzBOZXZwRmhoQ0FlMXZSM3g5OGlqZmdIdHhxa0tXYmRLajk5cnFnYWdOZUtEbVN4VDNQUmZQeURybFRub2EwRlplUVNzd1dQL210WmNVRERGaC9wNGp1Z1p4TEhEL2ZTTFJ3YlNaYlk4a2ZsMFZYdHFmODcxNlFFMVZqaXRSWHJUcGc3MWZPMjl4VVB5UWx1ODEveHpkYUNoaGovTXhJZ1ZWVHFOcnhDUGVjZ0s5Z0dSbWRNUS9xUWlPRHp6Vmx1N3I2TTd5N0hSSFNUV0NtdWJzdXBWTi94L3E4R0loYXFTWDNqeGNPa2xxMmRvQnYxcjN1eG51OFlXQktzRE4zUS8yUWtXOWNlVFkxN3R6WVhSVXhMc2p6azhOeXU4T21abE5VYlNGNlViS1l5blFydVVXYVExOWN2M3ZIdWxuandscXZJa0FEQzFEZzY4WUE4dEV2SzR4QVV2QUxKb25YQ0EwTHkxem41M3I2cmg4OFpZWVo0Q0xWRGtyZW9pVzJ0MGtrb3BWanR6RlpmSldVZ2VLMlpvZndqdEE4eGZnSldEaHlNTVdHcG1xZ21tOWRITkE1WlE4c0RLejh4OEF2bkoxSWlnR1haQ3hzMnNjQ2czN0xkZVhEMThuNjIzbzdZY3Frb3V1UDVYdndJSzMvWjZ6Z2k2cndhSUdTTngxUlVkR0t0TC90Rmk1UzlPYTRmbmdISHJ0eGZQc2JQZEJDM1lzMERwY2svcDUxWXByaTRPT2RrQ0oyb2xuSWxZeEd4L3hvaEZZVE5RMU9Gb0t1K0JTbEVIZC9Pa3czUzlyUlVCeGZWNkgzdGZZVTQxL0Z0ZHBwTVoxaTZnWXNoazh2NlBsaFJjZG4xaVkrOVJmQ095SURPL0JUb2lCOWhHNEREWGszWHBXR1NuZz1-VkU5aFkzQjVVR05XTTFoVlQwZGpOV0pGWVhveVVsZERjM05EWlZBMU5EaG1WbWMyWW1KTWRsZGxNbU40YTBWeWNGTkRPSGhEVVcxR2EybEdRMFJpWnlzeFRXRmFjVk5tUVhKMFRXcDBaMDlHWlhJek1rUmtUMWd4UTNoRGRFMHdSUzlLV1V0blV6aFVUMDlrTVhWYWRHSjJURk5qTlVGMWNqRnZUMDVUYXpoTmRtd3lWMUF2YjB0V1ltVmFXbmxPUldWdFMzTTFiRFJOZGpaVFNGUllTMjgxTHpjd1lTdEtSRzF1UkZsQ2VuaE5UVFJyVUVORmVUTlZOaTlrY1d0Q2VYcEhiblJLYVcxMlRreEpVR2hET1U4NWFEbEhaRFV6YjFwUlQzWXhOVzh2ZG5SQ2JFeG5VRzB3VEZWWlRrTnhTMlJEYkRaeFdqbHNaWEFyZDJwdk0zRkRhRFJoZVU1cVFsSlFNWGg0YkZOVlFUTlFjRXRNYlhWUFkwSXlaa3REUzA1TlVrMU9XWHBuVmxSRWF6Tk9iWFZoUkRSek1IZFViMHBUSzNsU1NVOUxjRkZPWkhkeFdYVmpNVEV4SzJSbU5VRXpZM0V5U2xRdlVWRkliR2RyWjNWWFpXRlJORkZzTVROWVJHc3pUbTExWVVRMGN6QjNWRzlLVXl0NVVrbFBaeTluY0hGNWFVNDRSVXhoZDIxU1F6WjRXa3h6UkRCSVkwTmhTMWRxV0RkcVNEVlJablF2UXl0dlRISldXWFJ4VDNWU09FVXhNVXRwV2xWM05EWndZMmx6V2tjeWNFVm1VSE5hY1Rsb09HZHJNRmxxWTBFOVBRPT0%3D' \\\r\n-d '='"
+      },
+      "response": []
+    },
+    {
+      "name": "Passo 2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ4NXQiOiJsWkdjQmExSG90V0ZZYzRjb0xxOWlwMHBZbXciLCJraWQiOiJWaXZvQ3VzdG9tZXJEb21haW4iLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczpcL1wvYXV0aGhtbC52aXZvLmNvbS5icjo0NDNcL29hdXRoMiIsImF1ZCI6IjE5NDI2Yzc0MDAyNzRlMjM5NGQ5NWNkMDAyNzY4NzdiIiwiZXhwIjoxNzgzOTUwMjgyLCJqdGkiOiJTcUUxbHVlYlE3Mk84YXp1SnRDbUZnIiwiaWF0IjoxNzgzOTQ2NjgyLCJzdWIiOiJhMjcxNWI2Zi05YjM4LTQ1ZTctYWMzNC01N2RkNDBjOTIwMTQiLCJjbGllbnQiOiIxOTQyNmM3NDAwMjc0ZTIzOTRkOTVjZDAwMjc2ODc3YiIsInNjb3BlIjpbIm9wZW5pZCIsIkN1c3RvbWVyLlByb2ZpbGUiXSwiZG9tYWluIjoiVml2b0N1c3RvbWVyRG9tYWluIiwiZ3JhbnQiOiJBVVRIT1JJWkFUSU9OX0NPREUiLCJlbnRyeVVVSUQiOiJhMjcxNWI2Zi05YjM4LTQ1ZTctYWMzNC01N2RkNDBjOTIwMTQiLCJ2aXZvLmVuZHBvaW50IjoiVml2b0N1c3RvbWVyRG9tYWluIiwibnJkb2N1bWVudG8iOiI0MTY3MDE1NTg3MCIsInZpdm8uZW52IjoiUFJFLVBST0QxMiIsIm5vbmNlIjoiazltNHg3enEybDhhNXI2dzBjM3RuZWoiLCJHcmFudFR5cGVSZWZyZXNoVG9rZW5FbmFibGVkIjoidHJ1ZSIsImF1dGhvcml6YXRpb25faWQiOiJtYWRkUk0yRVRESDRLc0kzUGRaYmUyIiwiYXV0aGVudGljYXRpb25faWQiOiJtYWRjaksyRkZ4dGRkRHdqMGtidmhQIiwiZGV2aWNlX2lkIjoiMHE2eHcydDVrN2E0bTl6OHJjbGpuZTMiLCJhdXRoZW50aWNhdGlvbl9jb250ZXh0IjpbeyJ0eXBlIjoidWlkIiwiaWRlbnRpZmllciI6IjQxNjcwMTU1ODcwIn1dLCJjb25zdW1lcl9pZCI6Im5vdnVtLW15dGVsY28ifQ.tJ5cXCpGARVigx32qXhvWaV3JN_eT7w85hUl5ongS8vb-YjucCzCOiiwXrQly2BUPS4V1E0qBqTsyBC6l-Z_ag9qb2kdIWCgU2A0AUurR_q1Wd1_k9lq39XasO_plvXt-VMW9ktlQB9MbDktp6Q9M9wMo1Jnu5nSZZEK0PJtg1iShXaljf1JhnbePKFL0TUe3TNI2dM1czKrSeaBbcMQupqdKc2clzv06fUOet28mhng6RMSVFQ882isEt54orE_HPLOfLBSx2Bna4Ng5KRT-YWpTGi3T8X0TthXuEGiwER2O5CbQtxt8jcgiD_OANojzsoUnzCQdqZ-BWKNQgHGZQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJ4NXQiOiJsWkdjQmExSG90V0ZZYzRjb0xxOWlwMHBZbXciLCJraWQiOiJWaXZvQ3VzdG9tZXJEb21haW4iLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczpcL1wvYXV0aGhtbC52aXZvLmNvbS5icjo0NDNcL29hdXRoMiIsImF1ZCI6IjE5NDI2Yzc0MDAyNzRlMjM5NGQ5NWNkMDAyNzY4NzdiIiwiZXhwIjoxNzgyOTI5MjU2LCJqdGkiOiJ0MlpfaWF3VnpCLUZqY1Y0bW1WWlJnIiwiaWF0IjoxNzgyOTI1NjU2LCJzdWIiOiI1ZTg5ODA0NS0xYjI5LTRhMDQtYTk4Yy1hZTlkOWJjMzI3NDEiLCJjbGllbnQiOiIxOTQyNmM3NDAwMjc0ZTIzOTRkOTVjZDAwMjc2ODc3YiIsInNjb3BlIjpbIm9wZW5pZCIsIkN1c3RvbWVyLlByb2ZpbGUiXSwiZG9tYWluIjoiVml2b0N1c3RvbWVyRG9tYWluIiwiZ3JhbnQiOiJBVVRIT1JJWkFUSU9OX0NPREUiLCJlbnRyeVVVSUQiOiI1ZTg5ODA0NS0xYjI5LTRhMDQtYTk4Yy1hZTlkOWJjMzI3NDEiLCJ2aXZvLmVuZHBvaW50IjoiVml2b0N1c3RvbWVyRG9tYWluIiwibnJkb2N1bWVudG8iOiI5ODI4NjU1NzU2NSIsInZpdm8uZW52IjoiUFJFLVBST0QxMiIsIm5vbmNlIjoiazltNHg3enEybDhhNXI2dzBjM3RuZWoiLCJHcmFudFR5cGVSZWZyZXNoVG9rZW5FbmFibGVkIjoidHJ1ZSIsImF1dGhvcml6YXRpb25faWQiOiJtYWRkTGd2ZjI2QzR2cURWNDVrUGVMIiwiYXV0aGVudGljYXRpb25faWQiOiJtYWRjUDFkRGlza0wyM1JFRkw5cE80IiwiZGV2aWNlX2lkIjoiMHE2eHcydDVrN2E0bTl6OHJjbGpuZTMiLCJhdXRoZW50aWNhdGlvbl9jb250ZXh0IjpbeyJ0eXBlIjoidWlkIiwiaWRlbnRpZmllciI6Ijk4Mjg2NTU3NTY1In1dLCJjb25zdW1lcl9pZCI6Im5vdnVtLW15dGVsY28ifQ.Xl3Mmkf1aziD1Pn86Mz4RYawZIo9lIxzUh9L5nZ_5NCOwoYCwaA9JkPvC7Dgmk9DA1GywjbWt4IwygHj77FWqQnWiiRtq8HyLL5N3nHLMQdmRoRSQ7MATYFz_IWuMygVE7xhO5yCa99A4lqeEUG8336_G3qfNTWSIRTbASMZcs899_F9zXncEq4jaKNnNnU1CeV9bBcpwhJoS9qaBrh-bIlazRg4-ftIhvRjRDK-VP3if363mvppYg9Dy4Uo6vEU_ByJ-chimNDj_lucecjzISu7YNlKbNqv8xtAOjfR5hqx3QiSX8KjNV_CQc0zxIMe7VaMKzNg7Sz0bFVxtns_iw",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"purpose\": \r\n\"19426c7400274e2394d95cd00276877b_App-Vivo_Aura\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://authhml.vivo.com.br/customtokensfa/purpose/token",
+          "protocol": "https",
+          "host": [
+            "authhml",
+            "vivo",
+            "com",
+            "br"
+          ],
+          "path": [
+            "customtokensfa",
+            "purpose",
+            "token"
+          ]
+        },
+        "description": "Generated from cURL: curl -k -i --request POST \r\n'https://authhml.vivo.com.br/customtokensfa/purpose/token' -H \r\n'Authorization: Bearer\r\neyJ4NXQiOiJsWkdjQmExSG90V0ZZYzRjb0xxOWlwMHBZbXciLCJraWQiOiJWaXZvQ\r\n3VzdG9tZXJEb21haW4iLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczpcL1wvY\r\nXV0aGhtbC52aXZvLmNvbS5icjo0NDNcL29hdXRoMiIsImF1ZCI6IjE5NDI2Yzc0MD\r\nAyNzRlMjM5NGQ5NWNkMDAyNzY4NzdiIiwiZXhwIjoxNzY4ODUyOTMwLCJqdGkiOiJ\r\nVMXpGUkI3UGZxTVNhZmVVSXc4dWF3IiwiaWF0IjoxNzY4ODQ5MzMwLCJzdWIiOiJm\r\nYWQyZDQzOC1kNzZhLTRkNTItOTJlZS0zYmM2ODYxYzRlNWUiLCJjbGllbnQiOiIxO\r\nTQyNmM3NDAwMjc0ZTIzOTRkOTVjZDAwMjc2ODc3YiIsInNjb3BlIjpbIm9wZW5pZC\r\nIsIkN1c3RvbWVyLlByb2ZpbGUiXSwiZG9tYWluIjoiVml2b0N1c3RvbWVyRG9tYWl\r\nuIiwiZ3JhbnQiOiJBVVRIT1JJWkFUSU9OX0NPREUiLCJlbnRyeVVVSUQiOiJmYWQy\r\nZDQzOC1kNzZhLTRkNTItOTJlZS0zYmM2ODYxYzRlNWUiLCJ2aXZvLmVuZHBvaW50I\r\njoiVml2b0N1c3RvbWVyRG9tYWluIiwibnJkb2N1bWVudG8iOiI0NTU3MzE0NTAzNy\r\nIsInZpdm8uZW52IjoiUFJFLVBST0QxMiIsIm5vbmNlIjoiazltNHg3enEybDhhNXI\r\n2dzBjM3RuZWoiLCJHcmFudFR5cGVSZWZyZXNoVG9rZW5FbmFibGVkIjoidHJ1ZSIs\r\nImF1dGhlbnRpY2F0aW9uX2NvbnRleHQiOlt7InR5cGUiOiJ1aWQiLCJpZGVudGlma\r\nWVyIjoiNDU1NzMxNDUwMzcifV0sImNvbnN1bWVyX2lkIjoibm92dW0tbXl0ZWxjby\r\nJ9.a6YSEUXmQA14_ar2aUodzRtVpT_xF3uTI2AriqHj4lCLDVfJCFnO8kyYSEcZHT\r\n6JqxzS5VJ6pijIi2X-MSI-F3ra\u0002RGisbcZISdqi2I5YNnvzOU5GiCjrFdogc07nLmKqyCVPqPCJf1giWqUU2Ew__frby\r\nMhxYS4mTNVI7Iw5cPLaCvmQQTdThJqrigtyF1n8hfSRZdfPMBZgemrin1WpCsXhzd\r\nx5ICEbHbbE5Rufh7hfpM5Wmj49aQk5O-u5RpvyCUMluLB31aYP_RkJgb1-OX\u0002PjNEhxFNUdM9s7SpyfLhVejCX0aMnjwsApkpVufKQh4rsKTgwXDakSeBFrcDtw' \r\n-H 'Content-Type: application/json' -d '{ \"purpose\": \r\n\"19426c7400274e2394d95cd00276877b_App-Vivo_Aura\" }'"
+      },
+      "response": []
+    }
+  ]
+}
