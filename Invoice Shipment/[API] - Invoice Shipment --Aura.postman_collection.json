@@ -1,0 +1,238 @@
+{
+  "info": {
+    "_postman_id": "64231e71-c994-4bca-bd1a-a22be99da712",
+    "name": "[API] - Invoice Shipment --Aura",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38249012"
+  },
+  "item": [
+    {
+      "name": "Update invoice shipment settings of a user",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"account_id\": \"1132238064_365688269\",\r\n  \"email_shipment\": true,\r\n  \"postal_address_shipment\": false,\r\n  \"email\": \"35610590400@gmail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Axway}}/invoice-shipment/v1/users/{{user_id}}/settings",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "invoice-shipment",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "settings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update invoice shipment settings of a phone-number",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"account_id\": \"1132238064_365688269\",\r\n  \"email_shipment\": true,\r\n  \"postal_address_shipment\": false,\r\n  \"email\": \"35610590400@gmail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Axway}}/invoice-shipment/v1/users/{{user_id}}/phone-numbers/{{phone_number}}/settings",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "invoice-shipment",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "phone-numbers",
+            "{{phone_number}}",
+            "settings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Retrieve invoice shipment settings of a phone-number",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Axway}}/invoice-shipment/v1/users/{{user_id}}/phone-numbers/{{phone_number}}/settings",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "invoice-shipment",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "phone-numbers",
+            "{{phone_number}}",
+            "settings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Retrieve invoice shipment settings of a user",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Axway}}/invoice-shipment/v1/users/{{user_id}}/settings",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "invoice-shipment",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "settings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send invoice by e-mail",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"21515322599@gmail.com\",\r\n    \"invoice_id\": \"{{invoice_id}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Axway}}/invoice-shipment/v1/users/{{user_id}}/send-by-email",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "invoice-shipment",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "send-by-email"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send invoice by phone-number",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"21515322599@gmail.com\",\r\n    \"invoice_id\": \"{{invoice_id}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Axway}}/invoice-shipment/v1/users/{{user_id}}/phone-numbers/{{phone_number}}/send-by-email",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "invoice-shipment",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "phone-numbers",
+            "{{phone_number}}",
+            "send-by-email"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
