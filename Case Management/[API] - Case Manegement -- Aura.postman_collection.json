@@ -1,0 +1,63 @@
+{
+  "info": {
+    "_postman_id": "97b98d3a-d276-46c9-9304-6acb020ff248",
+    "name": "[API] - Case Manegement -- Aura",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38249012"
+  },
+  "item": [
+    {
+      "name": "200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/case-management/v1/customers/{{customerId}}/cases",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "case-management",
+            "v1",
+            "customers",
+            "{{customerId}}",
+            "cases"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
