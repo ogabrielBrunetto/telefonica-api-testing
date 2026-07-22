@@ -1,0 +1,198 @@
+{
+  "info": {
+    "_postman_id": "297d91df-5c46-4366-bdd7-aa855ca77d56",
+    "name": "[API] - Debt Negotiation -- Aura",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38249012"
+  },
+  "item": [
+    {
+      "name": "List of debt negotiation policies",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Axway}}/debt-negotiation/v1/users/{{user_id}}/debts/negotiation/policies",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "debt-negotiation",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "debts",
+            "negotiation",
+            "policies"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List of user debts available for negotiation",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-correlator",
+            "value": "{{$guid}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Axway}}/debt-negotiation/v1/users/{{user_id}}/debts/negotiation/available",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "debt-negotiation",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "debts",
+            "negotiation",
+            "available"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get detailed debt agreements of a user",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "account_id",
+            "value": "1132314784",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Axway}}/debt-negotiation/v1/users/{{user_id}}/debts/negotiation/agreements",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "debt-negotiation",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "debts",
+            "negotiation",
+            "agreements"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create debt negotiation agreement",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{BearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"account_id\": \"{{account_id}}\",\r\n    \"policy_id\": \"{{policy_id}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Axway}}/debt-negotiation/v1/users/{{user_id}}/debts/negotiation/agreements",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "debt-negotiation",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "debts",
+            "negotiation",
+            "agreements"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send payment slip of an instalment of a given agreement of the user by email",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"agreement_id\": \"{{aggreement_id}}\",\r\n    \"instalment_number\": {{instalment_number}},\r\n    \"email\": \"{{email}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Axway}}/debt-negotiation/v1/users/{{user_id}}/debts/negotiation/send-by-email",
+          "host": [
+            "{{Axway}}"
+          ],
+          "path": [
+            "debt-negotiation",
+            "v1",
+            "users",
+            "{{user_id}}",
+            "debts",
+            "negotiation",
+            "send-by-email"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
